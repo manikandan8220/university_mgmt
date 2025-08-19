@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}Department Form{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="mb-3">Department</h4>
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary">Save</button>
+      <a class="btn btn-secondary" href="{% url 'departments_list' %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

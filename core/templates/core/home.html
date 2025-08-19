@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+{% block title %}Home - University Management{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Universities</h5>
+        <p class="card-text">Manage all universities.</p>
+        <a href="{% url 'universities_list' %}" class="btn btn-primary">Open</a>
+        <a href="/api/universities/" class="btn btn-outline-primary ms-2">API</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Departments</h5>
+        <p class="card-text">Manage departments & view nested courses.</p>
+        <a href="{% url 'departments_list' %}" class="btn btn-success">Open</a>
+        <a href="/api/departments/" class="btn btn-outline-success ms-2">API</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Courses</h5>
+        <p class="card-text">Manage courses per department.</p>
+        <a href="{% url 'courses_list' %}" class="btn btn-warning">Open</a>
+        <a href="/api/courses/" class="btn btn-outline-warning ms-2">API</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info mt-4">
+  <strong>Nested API example:</strong>
+  <div><code>/api/universities/1/departments/</code></div>
+</div>
+{% endblock %}

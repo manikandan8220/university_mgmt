@@ -1,0 +1,32 @@
+{% extends "core/base.html" %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="m-0">Departments</h3>
+  <a href="{% url 'department_add' %}" class="btn btn-primary">+ Add Department</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover m-0">
+      <thead><tr><th>#</th><th>Name</th><th>University</th><th>Courses (count)</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      {% for d in departments %}
+        <tr>
+          <td>{{ d.id }}</td>
+          <td>{{ d.name }}</td>
+          <td>{{ d.university.name }}</td>
+          <td>{{ d.courses.count }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'department_edit' d.id %}">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'department_delete' d.id %}">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-center py-4 text-muted">No departments yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
